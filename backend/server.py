@@ -384,7 +384,7 @@ async def get_tool(tool_id: str):
         raise HTTPException(status_code=404, detail="Tool not found")
     return tool
 
-@api_router.post("/tools", response_model=ToolNode)
+@api_router.post("/tools", response_model=ToolNode, status_code=201)
 async def create_tool(data: ToolNodeCreate):
     node = ToolNode(**data.model_dump())
     doc = node.model_dump()
@@ -422,7 +422,7 @@ async def get_links(tool_id: Optional[str] = None):
     links = await db.tool_links.find(query, {"_id": 0}).to_list(500)
     return links
 
-@api_router.post("/links", response_model=ToolLink)
+@api_router.post("/links", response_model=ToolLink, status_code=201)
 async def create_link(data: ToolLinkCreate):
     link = ToolLink(**data.model_dump())
     doc = link.model_dump()
