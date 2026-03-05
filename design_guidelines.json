@@ -1,0 +1,171 @@
+{
+  "identity": {
+    "name": "Tool Chest Control Room",
+    "theme": "Cyber-Holographic HUD",
+    "tone": "Futuristic, Immersive, High-Precision, Data-Dense",
+    "description": "A sci-fi command center for managing AI tools and knowledge. Think Iron Man's JARVIS meets a sophisticated server dashboard. Dark mode only, with glowing cyan accents and holographic glass panels."
+  },
+  "typography": {
+    "font_family": {
+      "heading": "\"Rajdhani\", \"Orbitron\", sans-serif",
+      "body": "\"Barlow\", \"Inter\", sans-serif",
+      "mono": "\"JetBrains Mono\", \"Fira Code\", monospace"
+    },
+    "scale": {
+      "h1": "text-5xl font-bold tracking-widest uppercase",
+      "h2": "text-3xl font-semibold tracking-wider uppercase",
+      "h3": "text-xl font-medium tracking-wide text-cyan-400",
+      "body": "text-base font-light tracking-normal text-slate-300",
+      "label": "text-xs font-bold tracking-[0.2em] uppercase text-cyan-500/70",
+      "code": "text-sm font-mono text-emerald-400"
+    },
+    "import_url": "https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "void": "#02040a",
+        "deep": "#050a14",
+        "panel": "rgba(5, 10, 20, 0.7)",
+        "overlay": "rgba(0, 0, 0, 0.85)"
+      },
+      "text": {
+        "primary": "#e2e8f0",
+        "secondary": "#94a3b8",
+        "muted": "#475569",
+        "glow": "#00f3ff"
+      },
+      "border": {
+        "subtle": "rgba(0, 243, 255, 0.1)",
+        "active": "rgba(0, 243, 255, 0.5)",
+        "glow": "#00f3ff"
+      },
+      "accents": {
+        "cyan": "#00f3ff",
+        "cyan_dim": "#00acc1",
+        "amber": "#ffb800",
+        "red": "#ff3b30",
+        "emerald": "#10b981",
+        "purple": "#d946ef"
+      }
+    },
+    "gradients": {
+      "hologram": "linear-gradient(180deg, rgba(0,243,255,0) 0%, rgba(0,243,255,0.05) 50%, rgba(0,243,255,0) 100%)",
+      "scanline": "repeating-linear-gradient(0deg, transparent, transparent 2px, #00f3ff 3px, transparent 4px)"
+    }
+  },
+  "components": {
+    "panel": {
+      "base": "relative overflow-hidden rounded-sm border border-cyan-500/20 bg-black/60 backdrop-blur-md shadow-[0_0_15px_-3px_rgba(0,243,255,0.1)]",
+      "glow_effect": "before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_50%_0%,rgba(0,243,255,0.1),transparent_70%)]",
+      "corner_accent": "after:absolute after:bottom-0 after:right-0 after:h-4 after:w-4 after:border-b-2 after:border-r-2 after:border-cyan-500 after:content-['']"
+    },
+    "button": {
+      "primary": "relative overflow-hidden px-6 py-2 font-bold uppercase tracking-widest text-cyan-950 bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 transition-all clip-path-slant shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:shadow-[0_0_30px_rgba(0,243,255,0.6)]",
+      "secondary": "relative overflow-hidden px-6 py-2 font-bold uppercase tracking-widest text-cyan-400 border border-cyan-500/50 bg-transparent hover:bg-cyan-950/30 hover:text-cyan-300 transition-all clip-path-slant",
+      "ghost": "text-cyan-500/70 hover:text-cyan-400 hover:bg-cyan-900/10 px-4 py-2 rounded-none transition-colors uppercase tracking-wider text-xs font-bold"
+    },
+    "input": {
+      "base": "w-full bg-transparent border-b border-cyan-900/50 px-4 py-3 text-cyan-100 placeholder:text-cyan-900/50 focus:border-cyan-400 focus:outline-none focus:ring-0 font-mono text-sm transition-colors",
+      "label": "block text-xs font-bold uppercase tracking-[0.2em] text-cyan-700 mb-1"
+    },
+    "card": {
+      "tool": "group relative border border-cyan-900/30 bg-black/40 p-4 hover:border-cyan-500/50 hover:shadow-[0_0_15px_rgba(0,243,255,0.15)] transition-all duration-300",
+      "metric": "flex flex-col items-center justify-center border border-cyan-900/30 bg-black/20 p-4"
+    }
+  },
+  "layout": {
+    "grid_system": "grid grid-cols-12 gap-4 h-screen overflow-hidden p-4 bg-[#02040a] relative",
+    "structure": {
+      "top_bar": "col-span-12 h-16 border-b border-cyan-900/30 flex items-center justify-between px-6 bg-black/80 backdrop-blur-xl z-50",
+      "left_sidebar": "col-span-2 h-full border-r border-cyan-900/30 bg-black/40 backdrop-blur-md flex flex-col hidden md:flex",
+      "main_viewport": "col-span-12 md:col-span-7 h-full relative overflow-y-auto bg-black/20 custom-scrollbar p-6",
+      "right_sidebar": "col-span-3 h-full border-l border-cyan-900/30 bg-black/40 backdrop-blur-md hidden lg:flex flex-col"
+    },
+    "z_index": {
+      "overlay": "z-50",
+      "modal": "z-40",
+      "dropdown": "z-30",
+      "content": "z-10",
+      "background": "z-0"
+    }
+  },
+  "visual_enhancers": {
+    "scanlines": "fixed inset-0 pointer-events-none z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay",
+    "vignette": "fixed inset-0 pointer-events-none z-[90] bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)]",
+    "glow_text": "text-shadow-[0_0_10px_rgba(0,243,255,0.5)]",
+    "glass_panel": "backdrop-blur-xl bg-black/30 border border-white/10"
+  },
+  "motion": {
+    "page_transition": {
+      "initial": { "opacity": 0, "scale": 0.95 },
+      "animate": { "opacity": 1, "scale": 1 },
+      "exit": { "opacity": 0, "scale": 1.05 },
+      "transition": { "duration": 0.4, "ease": "circOut" }
+    },
+    "panel_slide": {
+      "initial": { "x": "100%" },
+      "animate": { "x": 0 },
+      "exit": { "x": "100%" },
+      "transition": { "type": "spring", "stiffness": 300, "damping": 30 }
+    },
+    "glitch_hover": "hover:animate-pulse"
+  },
+  "media": {
+    "images": {
+      "background_main": "https://images.unsplash.com/photo-1753164777838-946ecf6b3b5b",
+      "background_portal": "https://images.unsplash.com/photo-1760813360432-9b5d79eb9679",
+      "hologram_orb": "https://images.unsplash.com/photo-1746455487315-56044b4466d4"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-1 text-cyan-400"
+    }
+  },
+  "mock_data_structure": {
+    "tool_chest": [
+      {
+        "id": "tool_1",
+        "name": "Claude 3.5 Sonnet",
+        "type": "LLM",
+        "tags": ["AI", "Text", "Code"],
+        "status": "Active",
+        "link": "https://claude.ai",
+        "related": ["tool_2"]
+      },
+      {
+        "id": "tool_2",
+        "name": "Midjourney",
+        "type": "Image Gen",
+        "tags": ["AI", "Image", "Creative"],
+        "status": "Review",
+        "link": "https://midjourney.com",
+        "related": []
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast_check": "Ensure Cyan text is readable on black. Use lighter cyan (#a5f3fc) for small text.",
+    "reduced_motion": "Disable scanlines and heavy blur effects if prefers-reduced-motion is true.",
+    "focus_states": "outline-none ring-2 ring-cyan-500 ring-offset-2 ring-offset-black"
+  },
+  "instructions_to_main_agent": [
+    "1. IMPLEMENT FONTS FIRST: Add the Google Fonts link to index.html immediately.",
+    "2. GLOBAL STYLES: Apply the dark background (#02040a) and text color globally in index.css.",
+    "3. COMPONENT OVERRIDES: Do not use default Shadcn styles. Override them with the 'panel' and 'button' styles defined here.",
+    "4. LAYOUT: Build the 'Grid System' layout first. It's the skeleton of the HUD.",
+    "5. DATA-TESTID: Add data-testid to every interactive element (e.g., data-testid='login-button').",
+    "6. MOCK DATA: Create a 'seed_data.js' file with the mock structure to populate the dashboard immediately.",
+    "7. SCANLINES: Add the scanline overlay as a fixed div in App.js to give the retro-futuristic feel instantly.",
+    "8. NO EMOJIS: Use Lucide icons for everything. Emojis break the immersion."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Avoid generic 'on distribution' outputs. Make it look like a movie prop UI.",
+    "Don't use gradients for text unless it's a very specific title effect.",
+    "Use 2-3x more spacing than typical designs for that 'luxury tech' feel.",
+    "Add micro-interactions: hover states should be snappy and bright.",
+    "Use 'sonner' for toasts.",
+    "Components must use named exports.",
+    "Pages must use default exports."
+  ]
+}
